@@ -53,14 +53,14 @@ function AnimeSection({ title, description, anime, watchlistIds, onToggleWatchli
           <button
             type="button"
             onClick={() => scrollRow("left")}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-zinc-400 transition hover:border-violet-500/40 hover:bg-violet-500/10 hover:text-white"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-zinc-400 transition hover:border-rose-500/40 hover:bg-rose-500/10 hover:text-white"
           >
             ‹
           </button>
           <button
             type="button"
             onClick={() => scrollRow("right")}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-zinc-400 transition hover:border-violet-500/40 hover:bg-violet-500/10 hover:text-white"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-zinc-400 transition hover:border-rose-500/40 hover:bg-rose-500/10 hover:text-white"
           >
             ›
           </button>
@@ -202,15 +202,15 @@ export default function Home() {
         }
       `}</style>
 
-      {/* Sidebar */}
+ 
       <aside className="fixed left-0 top-0 hidden h-screen w-64 border-r border-white/5 bg-[#09090b] px-7 py-8 md:flex md:flex-col md:justify-between">
         <div>
           <Link href="/" className="inline-block">
             <h1 className="text-2xl font-bold tracking-tight">
-              aeriq<span className="text-violet-500">.</span>
+              aeriq<span className="text-rose-500">.</span>
             </h1>
           </Link>
-          <p className="mt-1 text-xs text-zinc-500">Next-gen anime discovery</p>
+          <p className="mt-1 text-xs text-zinc-500">Seasonal anime tracker & archive</p>
 
           <nav className="mt-12 space-y-2">
             <p className="mb-3 text-[10px] font-semibold uppercase tracking-[2px] text-zinc-600">
@@ -222,7 +222,7 @@ export default function Home() {
                 setSearch("");
                 setSelectedGenre("All");
               }}
-              className="flex w-full items-center gap-3 rounded-xl bg-violet-600/15 px-4 py-3 text-left text-sm font-medium text-violet-300"
+              className="flex w-full items-center gap-3 rounded-xl bg-rose-600/15 px-4 py-3 text-left text-sm font-medium text-rose-300"
             >
               <span>◈</span> Discover
             </button>
@@ -235,7 +235,7 @@ export default function Home() {
                 <span>♡</span> My Watchlist
               </span>
               {watchlist.length > 0 && (
-                <span className="rounded-full bg-violet-600 px-2 py-0.5 text-[11px] font-bold text-white">
+                <span className="rounded-full bg-rose-600 px-2 py-0.5 text-[11px] font-bold text-white">
                   {watchlist.length}
                 </span>
               )}
@@ -251,8 +251,8 @@ export default function Home() {
         </div>
 
         <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-4 text-xs text-zinc-500">
-          <p className="font-semibold text-zinc-300">Aeriq v2.0</p>
-          <p className="mt-1">Powered by AniList GraphQL</p>
+          <p className="font-semibold text-zinc-300">Aeriq</p>
+          <p className="mt-1">Data via AniList API</p>
         </div>
       </aside>
 
@@ -261,7 +261,7 @@ export default function Home() {
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center justify-between md:hidden">
             <Link href="/" className="text-xl font-bold">
-              aeriq<span className="text-violet-500">.</span>
+              aeriq<span className="text-rose-500">.</span>
             </Link>
             <div className="flex gap-4 text-xs text-zinc-400">
               <Link href="/watchlist">Watchlist ({watchlist.length})</Link>
@@ -275,7 +275,7 @@ export default function Home() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search any anime title..."
-              className="w-full rounded-2xl border border-white/10 bg-[#121216] px-5 py-3.5 pr-10 text-sm text-white outline-none transition placeholder:text-zinc-500 focus:border-violet-500"
+              className="w-full rounded-2xl border border-white/10 bg-[#121216] px-5 py-3.5 pr-10 text-sm text-white outline-none transition placeholder:text-zinc-500 focus:border-rose-500"
             />
             {search && (
               <button
@@ -289,7 +289,7 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Interactive Genre Filter Pills */}
+        
         <div className="aeriq-scroll mb-8 flex gap-2 overflow-x-auto pb-2">
           {GENRES.map((genre) => (
             <button
@@ -298,7 +298,7 @@ export default function Home() {
               onClick={() => setSelectedGenre(genre)}
               className={`shrink-0 rounded-full px-4 py-2 text-xs font-medium transition ${
                 selectedGenre === genre
-                  ? "bg-violet-600 text-white shadow-lg shadow-violet-600/25"
+                  ? "bg-rose-600 text-white shadow-lg shadow-rose-600/25"
                   : "border border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/20 hover:text-white"
               }`}
             >
@@ -313,7 +313,7 @@ export default function Home() {
           </div>
         )}
 
-        {/* Filtered / Search Grid */}
+      
         {filteredResults !== null ? (
           <section className="mb-12">
             <div className="mb-6 flex items-center justify-between">
@@ -326,7 +326,7 @@ export default function Home() {
                   setSearch("");
                   setSelectedGenre("All");
                 }}
-                className="text-xs text-violet-400 hover:underline"
+                className="text-xs text-rose-400 hover:underline"
               >
                 Reset filters
               </button>
@@ -365,7 +365,7 @@ export default function Home() {
           </div>
         ) : (
           <>
-            {/* Cinematic Spotlight Hero */}
+         
             <HeroSpotlight
               items={sections?.trending || []}
               watchlistIds={watchlistIds}
@@ -373,7 +373,7 @@ export default function Home() {
               onOpenTrailer={(anime) => setTrailerAnime(anime)}
             />
 
-            {/* Live Airing Countdown Strip */}
+
             {sections?.airingSoon?.length > 0 && (
               <section className="mb-12 rounded-2xl border border-white/10 bg-white/[0.02] p-5">
                 <div className="mb-4 flex items-center gap-2">
@@ -389,7 +389,7 @@ export default function Home() {
                       <Link
                         key={anime.id}
                         href={`/anime/${anime.id}`}
-                        className="flex min-w-[260px] items-center gap-3 rounded-xl border border-white/5 bg-[#121216] p-3 transition hover:border-violet-500/40"
+                        className="flex min-w-[260px] items-center gap-3 rounded-xl border border-white/5 bg-[#121216] p-3 transition hover:border-rose-500/40"
                       >
                         <img
                           src={anime.coverImage?.large}
@@ -437,7 +437,7 @@ export default function Home() {
 
             <AnimeSection
               title="Upcoming Hype"
-              description="Most anticipated upcoming releases."
+              description="Confirmed upcoming seasons & films."
               anime={sections?.upcoming}
               watchlistIds={watchlistIds}
               onToggleWatchlist={toggleWatchlist}
@@ -445,14 +445,13 @@ export default function Home() {
           </>
         )}
 
-        {/* Footer with Group Members */}
+        
         <footer className="mt-16 flex flex-col justify-between gap-2 border-t border-white/5 py-8 text-xs text-zinc-500 sm:flex-row">
           <span>© 2026 Aeriq · Built with Next.js & AniList API</span>
       
         </footer>
       </div>
 
-      {/* Embedded YouTube Trailer Modal */}
       <TrailerModal anime={trailerAnime} onClose={() => setTrailerAnime(null)} />
     </main>
   );

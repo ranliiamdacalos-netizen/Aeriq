@@ -11,7 +11,7 @@ export default function AnimeCard({ anime, isSaved = false, onToggleWatchlist, f
 
   return (
     <div className={`group relative flex flex-col ${fluid ? "w-full" : "min-w-[175px] max-w-[175px]"}`}>
-      <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/5 bg-zinc-900 shadow-lg transition duration-300 group-hover:-translate-y-1 group-hover:border-violet-500/40 group-hover:shadow-violet-950/30">
+      <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/5 bg-zinc-900 shadow-lg transition duration-300 group-hover:-translate-y-1 group-hover:border-rose-500/40 group-hover:shadow-violet-950/30">
         <Link href={`/anime/${anime.id}`} className="block h-full w-full">
           {image ? (
             <img
@@ -39,8 +39,8 @@ export default function AnimeCard({ anime, isSaved = false, onToggleWatchlist, f
             title={isSaved ? "Remove from Watchlist" : "Add to Watchlist"}
             className={`absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-xl border text-xs font-bold backdrop-blur-md transition ${
               isSaved
-                ? "border-violet-400 bg-violet-600 text-white shadow-lg"
-                : "border-white/15 bg-black/60 text-white opacity-90 hover:border-violet-400 hover:bg-violet-600"
+                ? "border-rose-400 bg-rose-600 text-white shadow-lg"
+                : "border-white/15 bg-black/60 text-white opacity-90 hover:border-rose-400 hover:bg-rose-600"
             }`}
           >
             {isSaved ? "✓" : "+"}
@@ -70,7 +70,7 @@ export default function AnimeCard({ anime, isSaved = false, onToggleWatchlist, f
       </div>
 
       <Link href={`/anime/${anime.id}`} className="mt-3 block">
-        <h3 className="line-clamp-2 text-sm font-semibold text-zinc-100 transition group-hover:text-violet-400">
+        <h3 className="line-clamp-2 text-sm font-semibold text-zinc-100 transition group-hover:text-rose-400">
           {title}
         </h3>
         <p className="mt-1 truncate text-xs text-zinc-500">

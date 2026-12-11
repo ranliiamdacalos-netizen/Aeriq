@@ -81,7 +81,7 @@ function AnimeDetailsContent() {
           href="/"
           className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-300 hover:text-white"
         >
-          ← Back to Discover
+           Back to Discover
         </Link>
       </main>
     );
@@ -100,7 +100,7 @@ function AnimeDetailsContent() {
 
   return (
     <main className="min-h-screen bg-[#09090b] text-white">
-      {/* Banner */}
+      
       <div className="relative h-[300px] overflow-hidden md:h-[380px]">
         {banner && (
           <img
@@ -114,14 +114,14 @@ function AnimeDetailsContent() {
         <div className="absolute left-6 top-8 z-10 md:left-12">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-black/50 px-4 py-2 text-sm font-medium text-zinc-200 backdrop-blur-md transition hover:border-violet-500/40 hover:text-white"
+            className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-black/50 px-4 py-2 text-sm font-medium text-zinc-200 backdrop-blur-md transition hover:border-rose-500/40 hover:text-white"
           >
-            ← Back to Discover
+            Back to Discover
           </Link>
         </div>
       </div>
 
-      {/* Main Details */}
+     
       <div className="relative mx-auto -mt-36 max-w-6xl px-6 pb-20 md:-mt-44">
         <div className="flex flex-col gap-8 md:flex-row md:items-start">
           <div className="w-48 shrink-0 md:w-64">
@@ -133,7 +133,7 @@ function AnimeDetailsContent() {
           </div>
 
           <div className="flex-1 pt-2 md:pt-10">
-            <p className="text-xs font-semibold uppercase tracking-[3px] text-violet-400">
+            <p className="text-xs font-semibold uppercase tracking-[3px] text-rose-400">
               Aeriq / {studio}
             </p>
             <h1 className="mt-2 text-3xl font-bold tracking-tight md:text-5xl">{title}</h1>
@@ -163,8 +163,8 @@ function AnimeDetailsContent() {
               onClick={toggleWatchlist}
               className={`mt-6 rounded-xl px-6 py-3 text-sm font-semibold transition ${
                 isSaved
-                  ? "border border-violet-500/40 bg-violet-500/15 text-violet-300"
-                  : "bg-violet-600 text-white hover:bg-violet-500"
+                  ? "border border-rose-500/40 bg-rose-500/15 text-rose-300"
+                  : "bg-rose-600 text-white hover:bg-rose-500"
               }`}
             >
               {isSaved ? "✓ Added to Watchlist" : "+ Add to Watchlist"}
@@ -208,7 +208,7 @@ function AnimeDetailsContent() {
           </div>
         </div>
 
-        {/* Synopsis */}
+  
         <section className="mt-12 max-w-4xl">
           <h2 className="text-xl font-semibold">Synopsis</h2>
           <p className="mt-3 whitespace-pre-line text-sm leading-7 text-zinc-400">
@@ -216,7 +216,7 @@ function AnimeDetailsContent() {
           </p>
         </section>
 
-        {/* Embedded Trailer */}
+     
         {anime.trailer?.site === "youtube" && (
           <section className="mt-12 max-w-4xl">
             <h2 className="mb-4 text-xl font-semibold">Official Trailer</h2>
@@ -231,7 +231,7 @@ function AnimeDetailsContent() {
           </section>
         )}
 
-        {/* Recommendations */}
+       
         {recommendations.length > 0 && (
           <section className="mt-14">
             <h2 className="mb-5 text-xl font-semibold">Recommended Next</h2>
@@ -245,7 +245,7 @@ function AnimeDetailsContent() {
                       className="h-full w-full object-cover transition group-hover:scale-105"
                     />
                   </div>
-                  <p className="mt-2 line-clamp-2 text-xs font-medium text-zinc-300 group-hover:text-violet-400">
+                  <p className="mt-2 line-clamp-2 text-xs font-medium text-zinc-300 group-hover:text-rose-400">
                     {getDisplayTitle(rec)}
                   </p>
                 </Link>

@@ -26,7 +26,7 @@ export default function StatsPage() {
   const completionRate = total > 0 ? Math.round((completed / total) * 100) : 0;
 
   const breakdown = [
-    { label: "Watching", count: watching, color: "bg-violet-500" },
+    { label: "Watching", count: watching, color: "bg-rose-500" },
     { label: "Completed", count: completed, color: "bg-emerald-500" },
     { label: "Plan to Watch", count: planToWatch, color: "bg-sky-500" },
     { label: "Dropped", count: dropped, color: "bg-rose-500" },
@@ -37,8 +37,8 @@ export default function StatsPage() {
       <div className="mx-auto max-w-5xl">
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <Link href="/" className="text-xs font-medium text-violet-400 hover:underline">
-              ← Back to Discover
+            <Link href="/" className="text-xs font-medium text-rose-400 hover:underline">
+              Back to Discover
             </Link>
             <h1 className="mt-2 text-3xl font-bold tracking-tight">Anime Dashboard</h1>
             <p className="mt-1 text-sm text-zinc-500">
@@ -48,13 +48,13 @@ export default function StatsPage() {
 
           <Link
             href="/watchlist"
-            className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm font-medium text-zinc-200 transition hover:border-violet-500/40 hover:text-white"
+            className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm font-medium text-zinc-200 transition hover:border-rose-500/40 hover:text-white"
           >
-            Manage Watchlist →
+            Manage Watchlist
           </Link>
         </div>
 
-        {/* Summary Cards */}
+
         <div className="grid grid-cols-2 gap-5 sm:grid-cols-4">
           <div className="rounded-2xl border border-white/10 bg-[#121216] p-6">
             <p className="text-xs font-medium uppercase tracking-wider text-zinc-500">
@@ -67,7 +67,7 @@ export default function StatsPage() {
             <p className="text-xs font-medium uppercase tracking-wider text-zinc-500">
               Watching
             </p>
-            <p className="mt-3 text-4xl font-bold text-violet-400">{watching}</p>
+            <p className="mt-3 text-4xl font-bold text-rose-400">{watching}</p>
           </div>
 
           <div className="rounded-2xl border border-white/10 bg-[#121216] p-6">
@@ -85,7 +85,7 @@ export default function StatsPage() {
           </div>
         </div>
 
-        {/* Status Distribution */}
+      
         <section className="mt-10 rounded-2xl border border-white/10 bg-[#121216] p-7">
           <h2 className="text-lg font-semibold">Watchlist Breakdown</h2>
           <p className="mt-1 text-xs text-zinc-500">

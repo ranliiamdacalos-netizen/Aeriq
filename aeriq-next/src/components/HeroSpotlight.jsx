@@ -41,7 +41,7 @@ export default function HeroSpotlight({ items = [], watchlistIds = [], onToggleW
       <div className="absolute inset-0 flex flex-col justify-end p-6 md:justify-center md:p-12">
         <div className="max-w-2xl">
           <div className="mb-3 flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-violet-600/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+            <span className="rounded-full bg-rose-600/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
               #{index + 1} Spotlight
             </span>
             {current.averageScore && (
@@ -66,7 +66,7 @@ export default function HeroSpotlight({ items = [], watchlistIds = [], onToggleW
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Link
               href={`/anime/${current.id}`}
-              className="rounded-xl bg-violet-600 px-5 py-3 text-xs font-semibold text-white shadow-lg shadow-violet-600/25 transition hover:bg-violet-500 md:text-sm"
+              className="rounded-xl bg-rose-600 px-5 py-3 text-xs font-semibold text-white shadow-lg shadow-rose-600/25 transition hover:bg-rose-500 md:text-sm"
             >
               Explore Details
             </Link>
@@ -86,7 +86,7 @@ export default function HeroSpotlight({ items = [], watchlistIds = [], onToggleW
               onClick={() => onToggleWatchlist(current)}
               className={`rounded-xl border px-4 py-3 text-xs font-semibold backdrop-blur-md transition md:text-sm ${
                 isSaved
-                  ? "border-violet-500/50 bg-violet-500/20 text-violet-300"
+                  ? "border-rose-500/50 bg-rose-500/20 text-rose-300"
                   : "border-white/15 bg-black/40 text-zinc-200 hover:border-white/30"
               }`}
             >
@@ -104,7 +104,7 @@ export default function HeroSpotlight({ items = [], watchlistIds = [], onToggleW
               onClick={() => setIndex(idx)}
               aria-label={`Slide ${idx + 1}`}
               className={`h-2 rounded-full transition-all ${
-                idx === index ? "w-8 bg-violet-500" : "w-2 bg-white/30 hover:bg-white/60"
+                idx === index ? "w-8 bg-rose-500" : "w-2 bg-white/30 hover:bg-white/60"
               }`}
             />
           ))}

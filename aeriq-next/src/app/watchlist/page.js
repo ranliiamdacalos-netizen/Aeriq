@@ -88,13 +88,13 @@ export default function Watchlist() {
     <main className="min-h-screen bg-[#09090b] px-6 py-10 text-white md:px-10">
       <Link
   href="/"
-  className="group inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-medium text-zinc-300 transition hover:border-violet-500/40 hover:bg-violet-500/10 hover:text-white"
+  className="group inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-medium text-zinc-300 transition hover:border-rose-500/40 hover:bg-rose-500/10 hover:text-white"
 >
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 20 20"
     fill="currentColor"
-    className="h-4 w-4 text-zinc-400 transition-transform duration-200 group-hover:-translate-x-0.5 group-hover:text-violet-400"
+    className="h-4 w-4 text-zinc-400 transition-transform duration-200 group-hover:-translate-x-0.5 group-hover:text-rose-400"
   >
     <path
       fillRule="evenodd"
@@ -104,9 +104,9 @@ export default function Watchlist() {
   </svg>
   <span>Back to Discover</span>
 </Link>
-      {/* Header */}
+    
       <div className="mt-10">
-        <p className="text-xs font-semibold uppercase tracking-[3px] text-violet-400">
+        <p className="text-xs font-semibold uppercase tracking-[3px] text-rose-400">
           Aeriq / Collection
         </p>
 
@@ -119,7 +119,7 @@ export default function Watchlist() {
         </p>
       </div>
 
-      {/* Statistics */}
+     
       <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
         {statuses.map((status) => (
           <div
@@ -134,7 +134,7 @@ export default function Watchlist() {
         ))}
       </div>
 
-      {/* Filters */}
+   
       <div className="mt-10 flex flex-wrap gap-2">
         {statuses.map((status) => (
           <button
@@ -143,7 +143,7 @@ export default function Watchlist() {
             onClick={() => setActiveFilter(status)}
             className={`rounded-lg px-4 py-2 text-sm transition ${
               activeFilter === status
-                ? "bg-violet-600 text-white"
+                ? "bg-rose-600 text-white"
                 : "border border-white/10 text-zinc-400 hover:bg-white/5 hover:text-white"
             }`}
           >
@@ -195,18 +195,18 @@ export default function Watchlist() {
                   )}
                 </div>
 
-                <h3 className="mt-3 line-clamp-1 font-medium transition group-hover:text-violet-400">
+                <h3 className="mt-3 line-clamp-1 font-medium transition group-hover:text-rose-400">
                   {anime.title}
                 </h3>
               </Link>
 
-              {/* Status Dropdown */}
+             
               <select
                 value={anime.status || "Plan to Watch"}
                 onChange={(e) =>
                   updateStatus(anime.id, e.target.value)
                 }
-                className="mt-3 w-full rounded-lg border border-white/10 bg-[#18181b] px-2 py-2 text-xs text-zinc-300 outline-none focus:border-violet-500"
+                className="mt-3 w-full rounded-lg border border-white/10 bg-[#18181b] px-2 py-2 text-xs text-zinc-300 outline-none focus:border-rose-500"
               >
                 {statuses.slice(1).map((status) => (
                   <option key={status} value={status}>
@@ -215,7 +215,7 @@ export default function Watchlist() {
                 ))}
               </select>
 
-              {/* Remove Button */}
+        
               <button
                 type="button"
                 onClick={() => removeAnime(anime.id)}
