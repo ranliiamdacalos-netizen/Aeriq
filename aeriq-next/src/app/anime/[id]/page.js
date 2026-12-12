@@ -79,9 +79,9 @@ function AnimeDetailsContent() {
         <p className="text-sm text-zinc-500">{error}</p>
         <Link
           href="/"
-          className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-300 hover:text-white"
+          className="rounded-xl border border-zinc-800 bg-[#121215] px-4 py-2 text-sm text-zinc-300 hover:text-white"
         >
-           Back to Discover
+          Back to Discover
         </Link>
       </main>
     );
@@ -94,13 +94,13 @@ function AnimeDetailsContent() {
   const studio = anime.studios?.nodes?.[0]?.name || "Unknown";
   const cleanSynopsis = (anime.description || "No synopsis available.").replace(/<[^>]*>?/gm, "");
   const countdown = formatCountdown(anime.nextAiringEpisode?.timeUntilAiring);
+  const cast = anime.characters?.edges || [];
   const recommendations = (anime.recommendations?.nodes || [])
     .map((n) => n.mediaRecommendation)
     .filter(Boolean);
 
   return (
     <main className="min-h-screen bg-[#09090b] text-white">
-      
       <div className="relative h-[300px] overflow-hidden md:h-[380px]">
         {banner && (
           <img
@@ -114,21 +114,20 @@ function AnimeDetailsContent() {
         <div className="absolute left-6 top-8 z-10 md:left-12">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-black/50 px-4 py-2 text-sm font-medium text-zinc-200 backdrop-blur-md transition hover:border-rose-500/40 hover:text-white"
+            className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-[#121215]/90 px-4 py-2 text-sm font-medium text-zinc-200 transition hover:border-rose-500/40 hover:text-white"
           >
             Back to Discover
           </Link>
         </div>
       </div>
 
-     
       <div className="relative mx-auto -mt-36 max-w-6xl px-6 pb-20 md:-mt-44">
         <div className="flex flex-col gap-8 md:flex-row md:items-start">
           <div className="w-48 shrink-0 md:w-64">
             <img
               src={poster}
               alt={title}
-              className="w-full rounded-2xl border border-white/10 shadow-2xl"
+              className="w-full rounded-2xl border border-zinc-800 shadow-2xl"
             />
           </div>
 
@@ -145,10 +144,10 @@ function AnimeDetailsContent() {
               <span className="rounded-lg bg-yellow-500/10 px-3 py-1.5 text-sm font-semibold text-yellow-400">
                 ★ {rating}
               </span>
-              <span className="rounded-lg bg-white/5 px-3 py-1.5 text-sm text-zinc-300">
+              <span className="rounded-lg border border-zinc-800 bg-[#121215] px-3 py-1.5 text-sm text-zinc-300">
                 {anime.format || "TV"}
               </span>
-              <span className="rounded-lg bg-white/5 px-3 py-1.5 text-sm capitalize text-zinc-300">
+              <span className="rounded-lg border border-zinc-800 bg-[#121215] px-3 py-1.5 text-sm capitalize text-zinc-300">
                 {anime.status?.replace(/_/g, " ").toLowerCase()}
               </span>
               {countdown && (
@@ -175,7 +174,7 @@ function AnimeDetailsContent() {
                 {anime.genres.map((g) => (
                   <span
                     key={g}
-                    className="rounded-full border border-white/10 px-3 py-1 text-xs text-zinc-400"
+                    className="rounded-full border border-zinc-800 bg-[#121215] px-3 py-1 text-xs text-zinc-400"
                   >
                     {g}
                   </span>
@@ -208,7 +207,6 @@ function AnimeDetailsContent() {
           </div>
         </div>
 
-  
         <section className="mt-12 max-w-4xl">
           <h2 className="text-xl font-semibold">Synopsis</h2>
           <p className="mt-3 whitespace-pre-line text-sm leading-7 text-zinc-400">
@@ -216,11 +214,69 @@ function AnimeDetailsContent() {
           </p>
         </section>
 
-     
+        {cast.length > 0 && (
+          <section className="mt-12">
+            <div className="mb-5 flex items-center justify-between">
+              <h2 className="text-xl font-semibold">Characters & Voice Cast</h2>
+              <span className="text-xs text-zinc-500">Japanese Cast</span>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {cast.map((edge) => {
+                const char = edge.node;
+                const va = edge.voiceActors?.[0];
+
+                return (
+                  <div
+                    key={char.id}
+                    className="flex items-center justify-between gap-2 rounded-xl border border-zinc-800 bg-[#121215] p-2.5"
+                  >
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      {char.image?.medium && (
+                        <img
+                          src={char.image.medium}
+                          alt={char.name?.full}
+                          className="h-12 w-12 shrink-0 rounded-lg bg-zinc-900 object-cover"
+                        />
+                      )}
+                      <div className="min-w-0">
+                        <p className="truncate text-xs font-semibold text-zinc-100">
+                          {char.name?.full}
+                        </p>
+                        <p className="mt-0.5 text-[11px] capitalize text-rose-400">
+                          {edge.role?.toLowerCase()}
+                        </p>
+                      </div>
+                    </div>
+
+                    {va && (
+                      <div className="flex min-w-0 items-center gap-2 text-right">
+                        <div className="min-w-0">
+                          <p className="truncate text-xs font-medium text-zinc-300">
+                            {va.name?.full}
+                          </p>
+                          <p className="mt-0.5 text-[10px] text-zinc-500">JP VA</p>
+                        </div>
+                        {va.image?.medium && (
+                          <img
+                            src={va.image.medium}
+                            alt={va.name?.full}
+                            className="h-12 w-12 shrink-0 rounded-lg bg-zinc-900 object-cover"
+                          />
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
         {anime.trailer?.site === "youtube" && (
           <section className="mt-12 max-w-4xl">
             <h2 className="mb-4 text-xl font-semibold">Official Trailer</h2>
-            <div className="aspect-video overflow-hidden rounded-2xl border border-white/10 bg-black">
+            <div className="aspect-video overflow-hidden rounded-2xl border border-zinc-800 bg-black">
               <iframe
                 src={`https://www.youtube.com/embed/${anime.trailer.id}`}
                 title={title}
@@ -231,14 +287,13 @@ function AnimeDetailsContent() {
           </section>
         )}
 
-       
         {recommendations.length > 0 && (
           <section className="mt-14">
             <h2 className="mb-5 text-xl font-semibold">Recommended Next</h2>
             <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-6">
               {recommendations.map((rec) => (
                 <Link key={rec.id} href={`/anime/${rec.id}`} className="group">
-                  <div className="aspect-[3/4] overflow-hidden rounded-xl bg-zinc-900">
+                  <div className="aspect-[3/4] overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
                     <img
                       src={rec.coverImage?.large}
                       alt={getDisplayTitle(rec)}

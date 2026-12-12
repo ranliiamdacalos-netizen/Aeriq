@@ -67,7 +67,7 @@ function setCached(key, data) {
 }
 
 async function queryAniList(query, variables = {}) {
-  const cacheKey = `aeriq_v2_${JSON.stringify(variables)}_${query.replace(/\s+/g, " ").trim()}`;
+  const cacheKey = `aeriq_v3_${JSON.stringify(variables)}_${query.replace(/\s+/g, " ").trim()}`;
   const cached = getCached(cacheKey);
   if (cached) return cached;
 
@@ -180,6 +180,29 @@ export async function fetchAnimeById(id) {
             year
             month
             day
+          }
+          characters(sort: [ROLE, RELEVANCE, ID], perPage: 8) {
+            edges {
+              role
+              node {
+                id
+                name {
+                  full
+                }
+                image {
+                  medium
+                }
+              }
+              voiceActors(language: JAPANESE, sort: [RELEVANCE, ID]) {
+                id
+                name {
+                  full
+                }
+                image {
+                  medium
+                }
+              }
+            }
           }
           recommendations(perPage: 6, sort: RATING_DESC) {
             nodes {
